@@ -1,0 +1,16 @@
+{{define "header"}}<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Банк Онлайн</title>
+<style>body{font-family:Arial,sans-serif;background:#f3f6f4;margin:0;color:#222}
+header{background:#21a038;color:#fff;padding:12px 24px;display:flex;gap:18px;align-items:center}
+header a{color:#fff;text-decoration:none;font-weight:bold}header .sp{flex:1}
+main{max-width:900px;margin:24px auto;padding:0 16px}
+.card{background:#fff;border-radius:12px;padding:18px;margin-bottom:16px;box-shadow:0 1px 4px #0002}
+.bal{font-size:28px;font-weight:bold}.flash{background:#fff3cd;padding:10px;border-radius:8px;margin-bottom:12px}
+input,select,button{padding:9px;margin:4px 0;border-radius:8px;border:1px solid #bbb;font-size:15px}
+button{background:#21a038;color:#fff;border:0;cursor:pointer}table{width:100%;border-collapse:collapse}
+td,th{padding:8px;border-bottom:1px solid #eee;text-align:left}.blocked{color:#c00}.minus{color:#c00}.plus{color:#21a038}
+footer{text-align:center;color:#777;font-size:13px;padding:16px}</style></head><body>
+<header><a href="/">Банк Онлайн</a>
+{{if .User}}<a href="/transfer">Перевод</a><a href="/history">История</a>{{if eq .User.Role "admin"}}<a href="/admin">Админ</a>{{end}}
+<span class="sp"></span><span>{{.User.FullName}}</span><a href="/logout">Выйти</a>{{else}}<span class="sp"></span><a href="/login">Вход</a><a href="/register">Регистрация</a>{{end}}
+</header><main>{{if .Flash}}<div class="flash">{{.Flash}}</div>{{end}}{{end}}
+{{define "footer"}}</main><footer>Учебный проект. Разработал: Костенников Артем Игоревич, группа ВЕБ-51</footer></body></html>{{end}}

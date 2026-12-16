@@ -1,0 +1,8 @@
+{{template "header" .}}<h2>Мои счета</h2>
+{{range .Data}}<div class="card"><div>{{if eq .Type "savings"}}Накопительный счёт{{else}}Текущий счёт{{end}} · {{.Number}}
+{{if eq .Status "blocked"}}<b class="blocked">заблокирован</b>{{end}}</div>
+<div class="bal">{{rub .Balance}} ₽</div>
+<form method="post" action="/deposit"><input type="hidden" name="account" value="{{.ID}}">
+<input name="amount" placeholder="Сумма" size="10"><button>Пополнить</button></form></div>{{end}}
+<div class="card"><form method="post" action="/open"><select name="type"><option value="current">Текущий</option><option value="savings">Накопительный</option></select>
+<button>Открыть счёт</button></form></div>{{template "footer" .}}

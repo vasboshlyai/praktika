@@ -1,0 +1,5 @@
+{{template "header" .}}<div class="card"><h2>История операций</h2>
+<form method="get"><select name="type"><option value="">Все</option><option value="transfer">Переводы</option><option value="deposit">Пополнения</option></select><button>Показать</button></form>
+<table><tr><th>Дата</th><th>Тип</th><th>Откуда</th><th>Куда</th><th>Сумма</th></tr>
+{{range .Data}}<tr><td>{{.Date.Format "02.01.2006 15:04"}}</td><td>{{if eq .Type "deposit"}}Пополнение{{else}}Перевод{{end}}</td><td>{{.From}}</td><td>{{.To}}</td>
+<td class="{{if .Outgo}}minus{{else}}plus{{end}}">{{if .Outgo}}−{{else}}+{{end}}{{rub .Amount}} ₽</td></tr>{{end}}</table></div>{{template "footer" .}}

@@ -1,0 +1,4 @@
+{{template "header" .}}<div class="card"><h2>Перевод по номеру счёта</h2><form method="post">
+<select name="from">{{range .Data}}<option value="{{.ID}}">{{.Number}} — {{rub .Balance}} ₽</option>{{end}}</select><br>
+<input name="to" placeholder="Номер счёта получателя (20 цифр)" size="30" required><br>
+<input name="amount" placeholder="Сумма" required><br><button>Перевести</button></form></div>{{template "footer" .}}

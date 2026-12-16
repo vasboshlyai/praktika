@@ -1,0 +1,5 @@
+{{template "header" .}}<div class="card"><h2>Клиенты</h2><table><tr><th>ФИО</th><th>Телефон</th><th>Email</th><th>Счетов</th></tr>
+{{range .Data.Users}}<tr><td>{{.FullName}}</td><td>{{.Phone}}</td><td>{{.Email}}</td><td>{{.Accounts}}</td></tr>{{end}}</table></div>
+<div class="card"><h2>Счета</h2><table><tr><th>Номер</th><th>Владелец</th><th>Баланс</th><th>Статус</th><th></th></tr>
+{{range .Data.Accounts}}<tr><td>{{.Number}}</td><td>{{.Owner}}</td><td>{{rub .Balance}} ₽</td><td>{{.Status}}</td>
+<td><form method="post" action="/admin/toggle"><input type="hidden" name="id" value="{{.ID}}"><button>{{if eq .Status "active"}}Блокировать{{else}}Разблокировать{{end}}</button></form></td></tr>{{end}}</table></div>{{template "footer" .}}
